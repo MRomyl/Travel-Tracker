@@ -9,10 +9,28 @@
 </head>
 
 <body>
-  <form action="/add" method="post">
-    <input type="text" name="country" autofocus placeholder="<%= locals.error ? error :  'Enter country name'%>">
-    <button type="submit">Add</button>
-  </form>
+  <header class="app-header">
+    <h1>Travel Tracker</h1>
+    <form class="country-form" method="post">
+      <input type="text" name="country" autofocus placeholder="<%= locals.error ? error :  'Enter country name'%>">
+      <button class="add-button" type="submit" formaction="/add">Add</button>
+      <button class="delete-button" type="submit" formaction="/delete">Delete</button>
+    </form>
+  </header>
+
+  <aside class="visited-list">
+    <h3>Visited Countries</h3>
+    <ul>
+      <% if (locals.visitedCountries) { %>
+        <% visitedCountries.forEach(country => { %>
+          <li><%= country %></li>
+        <% }) %>
+      <% } else { %>
+        <li>No countries listed yet.</li>
+      <% } %>
+    </ul>
+  </aside>
+  
 
   <section class="ag-canvas">
     <svg class="ag-canvas_svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -373,6 +391,8 @@
   </section>
   <h2 class="total-count">Total Countries: <%=total%>
   </h2>
+
+  <footer class="app-footer">Made in Denver</footer>
   <script>
     const country_codes = "<%= countries %>".split(",") 
     console.log(typeof ("<%= countries %>"))
